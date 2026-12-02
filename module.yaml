@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/KernelSU-Modules/tools/main/schemas/module.schema.json
 schemaVersion: 1
 id: magic_v2ray
-name: Magic V2Ray
+name: GC V2Ray
 summary: System-level transparent proxy for rooted Android, built on Xray-core, with a full management app. Tap Action after installing to get the app.
 description: docs/README.md
 license: GPL-3.0-or-later

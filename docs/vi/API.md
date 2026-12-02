@@ -1,4 +1,4 @@
-# Magic V2Ray API
+# GC V2Ray API
 
 [English](../API.md) | [Tiếng Việt](./API.md) | [Русский](../ru/API.md) | [简体中文](../zh-CN/API.md) | [繁體中文（台灣）](../zh-TW/API.md) | [繁體中文（香港）](../zh-HK/API.md)
 
@@ -8,7 +8,7 @@
 
 ## Deep Link cho nhà cung cấp
 
-Magic V2Ray đăng ký hai scheme `magicv2ray://` và `v2rayng://`. Các nhà bán VPN có thể đặt link này trên website hoặc trong tin nhắn bot để khách hàng thiết lập chỉ bằng một chạm. Link mở từ bên ngoài app luôn hỏi người dùng xác nhận trước khi thêm; riêng link Đồng bộ bên trong mini trình duyệt của chính nhà cung cấp thì nhập thẳng.
+GC V2Ray đăng ký hai scheme `magicv2ray://` và `v2rayng://`. Các nhà bán VPN có thể đặt link này trên website hoặc trong tin nhắn bot để khách hàng thiết lập chỉ bằng một chạm. Link mở từ bên ngoài app luôn hỏi người dùng xác nhận trước khi thêm; riêng link Đồng bộ bên trong mini trình duyệt của chính nhà cung cấp thì nhập thẳng.
 
 ### Tự thêm nhà cung cấp: `magicv2ray://add-provider`
 
@@ -55,7 +55,7 @@ magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 ### Đoạn mã mẫu cho website nhà cung cấp
 
 ```html
-<a href="magicv2ray://add-provider?url=example.com&remark=My%20VPN">Thêm vào Magic V2Ray</a>
+<a href="magicv2ray://add-provider?url=example.com&remark=My%20VPN">Thêm vào GC V2Ray</a>
 
 <script>
   const sub = 'https://example.com/sub/USER_TOKEN';
@@ -69,13 +69,13 @@ magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 
 ## Kết nối từ ứng dụng và website khác
 
-Bất kỳ ứng dụng hoặc website nào cũng có thể yêu cầu Magic V2Ray đưa lưu lượng qua một máy chủ trong một lúc. Máy chủ này chỉ là **tạm thời**: node của bạn không bị đụng tới, và khi ngắt kết nối, node đã chọn trước đó được trả lại (chạy lại nếu trước đó đang chạy).
+Bất kỳ ứng dụng hoặc website nào cũng có thể yêu cầu GC V2Ray đưa lưu lượng qua một máy chủ trong một lúc. Máy chủ này chỉ là **tạm thời**: node của bạn không bị đụng tới, và khi ngắt kết nối, node đã chọn trước đó được trả lại (chạy lại nếu trước đó đang chạy).
 
 | Cách | Định dạng |
 |---|---|
 | Liên kết | `magicv2ray://connect?uri=<uri mã hóa>&name=<tên>&exclude=<package,package>` |
 | Liên kết | `magicv2ray://disconnect` |
-| App native | `startActivity` với action `com.huskydg.magicv2ray.action.CONNECT` / `.DISCONNECT` và extras `uri`, `name`, `exclude` |
+| App native | `startActivity` với action `com.gacon.gcv2ray.action.CONNECT` / `.DISCONNECT` và extras `uri`, `name`, `exclude` |
 | App native | `sendBroadcast` với cùng action và extras (connect sẽ hiện thông báo "chạm để xem xét", vì Android 10+ không cho mở hộp xác nhận từ nền) |
 
 - **SOCKS5 cục bộ**: gửi `uri=socks://127.0.0.1:4311`. Không cần cơ chế mới vì app đã hỗ trợ node SOCKS.
@@ -86,35 +86,35 @@ Bất kỳ ứng dụng hoặc website nào cũng có thể yêu cầu Magic V2R
 
 ### Thông tin và sự kiện trạng thái (API level 1)
 
-Ứng dụng khác có thể hỏi Magic V2Ray đang chạy phiên bản nào, hỗ trợ API gì, và được **báo khi proxy ngắt** (hoặc kết nối), bất kể ngắt bằng cách nào: app yêu cầu, Quick Settings tile, nút trên thông báo, crash, hoặc dừng từ root service.
+Ứng dụng khác có thể hỏi GC V2Ray đang chạy phiên bản nào, hỗ trợ API gì, và được **báo khi proxy ngắt** (hoặc kết nối), bất kể ngắt bằng cách nào: app yêu cầu, Quick Settings tile, nút trên thông báo, crash, hoặc dừng từ root service.
 
 **1. Info** (version, API hỗ trợ, trạng thái hiện tại)
 
 ```java
 // A) ContentProvider: đồng bộ, không cần giao diện, gọi được từ mọi thread
-Bundle b = getContentResolver().call(Uri.parse("content://com.huskydg.magicv2ray.api"), "getInfo", null, null);
+Bundle b = getContentResolver().call(Uri.parse("content://com.gacon.gcv2ray.api"), "getInfo", null, null);
 String json = b.getString("json");        // JSON đầy đủ, xem bên dưới
 int apiLevel = b.getInt("apiLevel");      // ngoài ra có: versionName, versionCode, mode, connected, known
-// "getState" chỉ trả trạng thái. query(content://com.huskydg.magicv2ray.api/info hoặc /state) trả một dòng.
+// "getState" chỉ trả trạng thái. query(content://com.gacon.gcv2ray.api/info hoặc /state) trả một dòng.
 
 // B) Ordered broadcast: câu trả lời là JSON (result data) + extras json / versionName / apiLevel
-Intent i = new Intent("com.huskydg.magicv2ray.action.GET_INFO").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("com.gacon.gcv2ray.action.GET_INFO").setPackage("com.gacon.gcv2ray");
 sendOrderedBroadcast(i, null, new BroadcastReceiver() {
-    @Override public void onReceive(Context c, Intent r) { String json = getResultData(); }   // null = chưa cài Magic V2Ray
+    @Override public void onReceive(Context c, Intent r) { String json = getResultData(); }   // null = chưa cài GC V2Ray
 }, null, Activity.RESULT_CANCELED, null, null);
 ```
 
-Android 11+: thêm `<queries><package android:name="com.huskydg.magicv2ray"/></queries>` vào manifest của app gọi.
+Android 11+: thêm `<queries><package android:name="com.gacon.gcv2ray"/></queries>` vào manifest của app gọi.
 
 ```json
-{ "app": "Magic V2Ray", "package": "com.huskydg.magicv2ray", "versionName": "v2.5-alpha", "versionCode": 192, "mode": "root",
+{ "app": "GC V2Ray", "package": "com.gacon.gcv2ray", "versionName": "v2.5-alpha", "versionCode": 192, "mode": "root",
   "api": { "level": 3,
-           "actions": ["com.huskydg.magicv2ray.action.CONNECT", "...DISCONNECT", "...GET_INFO"],
+           "actions": ["com.gacon.gcv2ray.action.CONNECT", "...DISCONNECT", "...GET_INFO"],
            "schemes": ["magicv2ray://connect", "magicv2ray://disconnect"],
-           "events": ["com.huskydg.magicv2ray.event.STATE_CHANGED"],
+           "events": ["com.gacon.gcv2ray.event.STATE_CHANGED"],
            "extras": ["uri", "name", "exclude", "overrides", "overridesUri", "assets"],
            "overrides": ["traffic", "network", "exclude", "routing", "hosts", "assets"],
-           "provider": { "authority": "com.huskydg.magicv2ray.api", "methods": ["getInfo", "getState", "getNodes", "getActiveNode", "getNodeAccess"], "uris": ["..."] },
+           "provider": { "authority": "com.gacon.gcv2ray.api", "methods": ["getInfo", "getState", "getNodes", "getActiveNode", "getNodeAccess"], "uris": ["..."] },
            "features": ["connect", "disconnect", "overrides", "exclude", "info", "state_events", "state_provider", "nodes", "node_access_request", "connect_freedom", "connect_chain", "connect_nodeid", "overrides_unlimited", "overrides_uri", "custom_assets", "connect_policygroup"] },
   "state": { "connected": true, "known": true, "mode": "root",
              "session": { "active": true, "name": "My server", "caller": "com.example.app", "startedAt": 1731670000000 } } }
@@ -122,7 +122,7 @@ Android 11+: thêm `<queries><package android:name="com.huskydg.magicv2ray"/></q
 
 | Trường | Ý nghĩa |
 |---|---|
-| `versionName`, `versionCode` | Phiên bản Magic V2Ray đang cài |
+| `versionName`, `versionCode` | Phiên bản GC V2Ray đang cài |
 | `mode` | `root` hoặc `nonroot` |
 | `api.level` | Tăng lên mỗi khi API có thêm thứ app khác cần kiểm tra |
 | `api.actions`, `schemes`, `extras`, `overrides` | Các action, deep link, extras và nhóm `overrides` được hỗ trợ |
@@ -134,7 +134,7 @@ Android 11+: thêm `<queries><package android:name="com.huskydg.magicv2ray"/></q
 
 Nên kiểm tra `api.level` hoặc một tên trong `features` thay vì so sánh version của app. Dữ liệu trả về không bao giờ chứa địa chỉ server hay cài đặt.
 
-**2. Sự kiện trạng thái**: broadcast `com.huskydg.magicv2ray.event.STATE_CHANGED`
+**2. Sự kiện trạng thái**: broadcast `com.gacon.gcv2ray.event.STATE_CHANGED`
 
 | Extra | Giá trị |
 |---|---|
@@ -142,7 +142,7 @@ Nên kiểm tra `api.level` hoặc một tên trong `features` thay vì so sánh
 | `reason` | `started`, `session_started`, `session_ended` (phiên ngoài đã kết thúc), `stopped` (dừng bình thường), `error` (engine lỗi, mất quyền VPN), `crashed` |
 | `session`, `sessionName`, `caller` | Có phiên ngoài liên quan hay không / tên phiên / package của app đã bắt đầu phiên |
 | `mode` | `root` hoặc `nonroot` |
-| `time`, `seq` | Thời điểm (epoch ms) và số thứ tự, tăng dần theo mỗi tiến trình Magic V2Ray |
+| `time`, `seq` | Thời điểm (epoch ms) và số thứ tự, tăng dần theo mỗi tiến trình GC V2Ray |
 
 ```java
 registerReceiver(new BroadcastReceiver() {
@@ -151,14 +151,14 @@ registerReceiver(new BroadcastReceiver() {
             onMagicV2RayDisconnected(i.getStringExtra("reason"));
         }
     }
-}, new IntentFilter("com.huskydg.magicv2ray.event.STATE_CHANGED"), Context.RECEIVER_EXPORTED);
+}, new IntentFilter("com.gacon.gcv2ray.event.STATE_CHANGED"), Context.RECEIVER_EXPORTED);
 ```
 
-- **Ai nhận được**: receiver đăng ký lúc chạy (`registerReceiver`) của mọi app nhận như broadcast thường; app sở hữu phiên có thể nhận cùng một sự kiện hai lần, hãy loại trùng theo `seq` + `time`. App đã bắt đầu phiên ngoài còn được gửi **trực tiếp** nên khai báo receiver trong manifest cũng nhận được. Với phiên bắt đầu bằng `sendBroadcast` trên Android dưới 14, Magic V2Ray không biết app nào gọi, hãy dùng receiver đăng ký lúc chạy hoặc observer bên dưới.
-- **Dùng observer thay cho receiver**: `registerContentObserver(Uri.parse("content://com.huskydg.magicv2ray.api/state"), false, observer)`, khi được gọi thì đọc `getState`.
+- **Ai nhận được**: receiver đăng ký lúc chạy (`registerReceiver`) của mọi app nhận như broadcast thường; app sở hữu phiên có thể nhận cùng một sự kiện hai lần, hãy loại trùng theo `seq` + `time`. App đã bắt đầu phiên ngoài còn được gửi **trực tiếp** nên khai báo receiver trong manifest cũng nhận được. Với phiên bắt đầu bằng `sendBroadcast` trên Android dưới 14, GC V2Ray không biết app nào gọi, hãy dùng receiver đăng ký lúc chạy hoặc observer bên dưới.
+- **Dùng observer thay cho receiver**: `registerContentObserver(Uri.parse("content://com.gacon.gcv2ray.api/state"), false, observer)`, khi được gọi thì đọc `getState`.
 - **Thời điểm báo**: ngắt chỉ được báo nếu sau 2 giây engine vẫn tắt, nên restart hoặc reload (đổi node, đổi cài đặt) không bị tính là ngắt. Kết thúc phiên ngoài (`session_ended`) được báo ngay. Khởi động thất bại khi trước đó chưa chạy thì không có sự kiện.
 - **Root mode**: root service gọi `am broadcast ... ENGINE_CHANGED` tới app, app đọc lại trạng thái thật rồi mới phát sự kiện. Nội dung broadcast đó không được tin, nên app khác gửi giả cũng chỉ khiến app kiểm tra lại trạng thái. Cách này cũng bắt được crash và lệnh dừng từ shell.
-- **Giới hạn**: ở non-root, nếu tiến trình Magic V2Ray bị hệ thống kill thì VPN chết theo và không gửi được sự kiện nào. Khi việc này quan trọng, hãy gọi `getState` định kỳ.
+- **Giới hạn**: ở non-root, nếu tiến trình GC V2Ray bị hệ thống kill thì VPN chết theo và không gửi được sự kiện nào. Khi việc này quan trọng, hãy gọi `getState` định kỳ.
 - **Riêng tư**: sự kiện và info chỉ có trạng thái, không có địa chỉ server, uri node hay cài đặt.
 
 ### Node và các uri connect đặc biệt (API level 2, chỉ dành cho ứng dụng)
@@ -177,11 +177,11 @@ registerReceiver(new BroadcastReceiver() {
 
 ```java
 // 1) ask. status: ok | permission_required | unknown_caller | unavailable
-Uri api = Uri.parse("content://com.huskydg.magicv2ray.api");
+Uri api = Uri.parse("content://com.gacon.gcv2ray.api");
 Bundle b = getContentResolver().call(api, "getNodes", null, null);
 if ("permission_required".equals(b.getString("status"))) {
     // 2) the permission dialog: MUST be startActivityForResult (that is how the caller is verified)
-    Intent i = new Intent("com.huskydg.magicv2ray.action.REQUEST_NODE_ACCESS").setPackage("com.huskydg.magicv2ray");
+    Intent i = new Intent("com.gacon.gcv2ray.action.REQUEST_NODE_ACCESS").setPackage("com.gacon.gcv2ray");
     i.putExtra("level", "full");          // optional: what the app would like; the dialog still starts on "anonymous"
     startActivityForResult(i, 42);        // result: granted, level ("anonymous" | "full"), persistent
 }
@@ -213,35 +213,35 @@ Shell không đăng ký receiver được và không gọi provider được n�
 
 ```sh
 # Info: `am broadcast` là ordered broadcast và in câu trả lời dạng data="<json>"
-am broadcast -a com.huskydg.magicv2ray.action.GET_INFO -p com.huskydg.magicv2ray
+am broadcast -a com.gacon.gcv2ray.action.GET_INFO -p com.gacon.gcv2ray
 # Có root thì gọi thẳng provider:
-su -c 'content call --uri content://com.huskydg.magicv2ray.api --method getInfo'
+su -c 'content call --uri content://com.gacon.gcv2ray.api --method getInfo'
 
 # Connect / disconnect (connect vẫn cần người dùng xác nhận)
-am start -a com.huskydg.magicv2ray.action.CONNECT -p com.huskydg.magicv2ray \
+am start -a com.gacon.gcv2ray.action.CONNECT -p com.gacon.gcv2ray \
   --es uri 'socks://127.0.0.1:5353' --es name 'Termux' --es exclude com.termux
-am start -a com.huskydg.magicv2ray.action.DISCONNECT -p com.huskydg.magicv2ray
+am start -a com.gacon.gcv2ray.action.DISCONNECT -p com.gacon.gcv2ray
 ```
 
-Shell không nhận được `STATE_CHANGED`, nên hãy poll info. Script dưới đây kiểm tra API level, rồi báo mỗi lần trạng thái đổi cho tới khi Magic V2Ray ngắt:
+Shell không nhận được `STATE_CHANGED`, nên hãy poll info. Script dưới đây kiểm tra API level, rồi báo mỗi lần trạng thái đổi cho tới khi GC V2Ray ngắt:
 
 ```sh
 #!/data/data/com.termux/files/usr/bin/sh
-info() { am broadcast -a com.huskydg.magicv2ray.action.GET_INFO -p com.huskydg.magicv2ray 2>/dev/null \
+info() { am broadcast -a com.gacon.gcv2ray.action.GET_INFO -p com.gacon.gcv2ray 2>/dev/null \
          | sed -n 's/.*data="\(.*\)".*/\1/p'; }
 J=$(info)
-[ -n "$J" ] || { echo "Magic V2Ray chưa cài hoặc quá cũ (không có API level 1)"; exit 1; }
-echo "$J" | jq -r '"Magic V2Ray \(.versionName), API \(.api.level), \(.mode)"'
+[ -n "$J" ] || { echo "GC V2Ray chưa cài hoặc quá cũ (không có API level 1)"; exit 1; }
+echo "$J" | jq -r '"GC V2Ray \(.versionName), API \(.api.level), \(.mode)"'
 last=
 while sleep 2; do
   c=$(info | jq -r '.state.connected')
   [ "$c" = "$last" ] || { echo "connected=$c"; last=$c; }
   [ "$c" = "false" ] && break
 done
-echo "Magic V2Ray đã ngắt"
+echo "GC V2Ray đã ngắt"
 ```
 
-Lưu ý: từ Android 10, `am start` chạy nền cần cấp cho Termux quyền "Hiển thị trên các ứng dụng khác". Magic V2Ray có nhận ra Termux là app gọi (để hiện "Luôn tin cậy") hay không tùy thứ Android báo cho `am`; app gọi không xác định thì luôn phải xác nhận. Cài `jq` bằng `pkg install jq`.
+Lưu ý: từ Android 10, `am start` chạy nền cần cấp cho Termux quyền "Hiển thị trên các ứng dụng khác". GC V2Ray có nhận ra Termux là app gọi (để hiện "Luôn tin cậy") hay không tùy thứ Android báo cho `am`; app gọi không xác định thì luôn phải xác nhận. Cài `jq` bằng `pkg install jq`.
 
 ### Thiết lập tạm (`overrides`)
 
@@ -314,7 +314,7 @@ JSONArray assets = new JSONArray()
     .put(new JSONObject().put("name", "geoip.dat").put("uri", geoip.toString()))
     .put(new JSONObject().put("name", "geosite.dat").put("uri", site.toString()));
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("com.gacon.gcv2ray.action.CONNECT").setPackage("com.gacon.gcv2ray");
 i.putExtra("uri", "freedom://localhost");                 // optional, as before
 i.putExtra("overridesUri", ov.toString());                // the same JSON as `overrides`, from a file
 i.putExtra("assets", assets.toString());
@@ -363,7 +363,7 @@ JSONArray members = new JSONArray()
 
 String uri = "policygroup://localhost/?type=leastPing&members=" + Uri.encode(members.toString());
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("com.gacon.gcv2ray.action.CONNECT").setPackage("com.gacon.gcv2ray");
 i.putExtra("uri", uri);
 startActivity(i);
 ```

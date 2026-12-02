@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Magic V2Ray</string>
+    <string name="app_name">GC V2Ray</string>
     <string name="setup_checking_root">正在检查 Root 权限…</string>
-    <string name="setup_checking_module">正在检查 Magic V2Ray 模块…</string>
+    <string name="setup_checking_module">正在检查 GC V2Ray 模块…</string>
     <string name="setup_installing">正在将模块安装到 /data/adb/modules/magic_v2ray…</string>
     <string name="setup_starting">正在启动服务…</string>
-    <string name="err_no_root">需要 Root 权限。\n\n请在 Magisk、KernelSU 或 APatch 中授予 Magic V2Ray 超级用户权限，然后点按“重试”。</string>
+    <string name="err_no_root">需要 Root 权限。\n\n请在 Magisk、KernelSU 或 APatch 中授予 GC V2Ray 超级用户权限，然后点按“重试”。</string>
     <string name="err_install">无法安装模块。</string>
     <string name="reboot_hint">模块已更新。请重启设备以运行新引擎。</string>
     <string name="retry">重试</string>
     <string name="exit">退出</string>
-    <string name="tile_label">Magic V2Ray</string>
+    <string name="tile_label">GC V2Ray</string>
     <string name="tile_on">已开启</string>
     <string name="tile_off">已关闭</string>
     <string name="tile_busy">处理中…</string>
     <string name="tile_unavailable">不可用</string>
     <string name="use_nonroot">使用非 Root 模式（VpnService）</string>
-    <string name="welcome_title">欢迎使用 Magic V2Ray！</string>
-    <string name="welcome_subtitle">Magic V2Ray 提供两种运行代理的方式，请选择适合你的一种：</string>
+    <string name="welcome_title">欢迎使用 GC V2Ray！</string>
+    <string name="welcome_subtitle">GC V2Ray 提供两种运行代理的方式，请选择适合你的一种：</string>
     <string name="welcome_hint">你可以随时在应用设置中切换模式。</string>
     <string name="mode_root_title">Root 模式</string>
     <string name="mode_vpn_title">VPN 模式</string>
@@ -28,7 +28,7 @@
     <string name="feat_background">在后台运行</string>
     <string name="feat_compatible">兼容性好</string>
     <string name="err_no_root_title">需要 Root 权限</string>
-    <string name="err_no_root_body">请在 Magisk、KernelSU 或 APatch 中授予 Magic V2Ray 超级用户权限，然后点按“重试”。</string>
+    <string name="err_no_root_body">请在 Magisk、KernelSU 或 APatch 中授予 GC V2Ray 超级用户权限，然后点按“重试”。</string>
     <string name="err_install_title">设置失败</string>
     <string name="vpn_channel">代理状态</string>
     <string name="notif_title_on">代理已启用</string>
@@ -58,7 +58,7 @@
     <string name="ext_unnamed">未命名的连接</string>
     <string name="ext_ended">已断开外部连接</string>
     <string name="ext_no_session">没有正在运行的外部连接</string>
-    <string name="ext_prompt_question">允许 %1$s 通过 Magic V2Ray 连接？</string>
+    <string name="ext_prompt_question">允许 %1$s 通过 GC V2Ray 连接？</string>
     <string name="ext_prompt_always">始终允许</string>
     <string name="ext_prompt_once">仅允许一次</string>
     <string name="ext_prompt_deny">拒绝</string>
@@ -86,7 +86,7 @@
     <string name="ext_prompt_warn_loop">⚠ 该服务器位于本设备上。提供它的应用必须排除在 VPN 之外，否则它自身的流量会绕回自己。</string>
     <string name="update_channel">应用更新</string>
     <string name="update_notif_title">发现新版本</string>
-    <string name="update_notif_text">Magic V2Ray %1$s 已发布，点按查看。</string>
+    <string name="update_notif_text">GC V2Ray %1$s 已发布，点按查看。</string>
 
     <!-- adb pairing screen / notification -->
     <string name="adb_title">adb 配对</string>

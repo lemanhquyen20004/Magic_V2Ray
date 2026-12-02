@@ -1,6 +1,13 @@
-# Magic V2Ray
+# GC V2Ray
 
 [English](./README.md) | [Tiếng Việt](./vi/README.md) | [Русский](./ru/README.md) | [简体中文](./zh-CN/README.md) | [繁體中文（台灣）](./zh-TW/README.md) | [繁體中文（香港）](./zh-HK/README.md)
+
+## Download GC V2Ray v1 Neon Lime
+
+Install a debug-signed Android build from this source snapshot.
+
+- [Download ARM64 APK (22.4 MB)](https://raw.githubusercontent.com/lemanhquyen20004/Magic_V2Ray/5f3496ffba401e7406c59fb25fd630ff515ad6a6/GC-V2Ray-v1-Neon-Lime-arm64-v8a.apk)
+- [Download universal APK (68.4 MB)](https://raw.githubusercontent.com/lemanhquyen20004/Magic_V2Ray/5f3496ffba401e7406c59fb25fd630ff515ad6a6/GC-V2Ray-v1-Neon-Lime-universal.apk)
 
 ![screenshot_1](images/screenshot_1.jpg) 
 
@@ -8,11 +15,11 @@ A powerful, modern internet proxy manager for Android devices (supporting both R
 
 ---
 
-## What is Magic V2Ray?
+## What is GC V2Ray?
 
-**Magic V2Ray** is an advanced network client for Android. Built as a standalone Android app, it packages management tools and proxy cores natively to create a seamless network connection across your device.
+**GC V2Ray** is an advanced network client for Android. Built as a standalone Android app, it packages management tools and proxy cores natively to create a seamless network connection across your device.
 
-Starting with **v2.0**, Magic V2Ray introduces a **Non-Root Mode** powered by Android's `VpnService`, allowing non-rooted users to run the proxy engine smoothly. Rooted users continue to enjoy kernel-level daemon routing, persistent background processing, and low-level packet marking.
+Starting with **v2.0**, GC V2Ray introduces a **Non-Root Mode** powered by Android's `VpnService`, allowing non-rooted users to run the proxy engine smoothly. Rooted users continue to enjoy kernel-level daemon routing, persistent background processing, and low-level packet marking.
 
 It features a clean Web UI to organize proxy configurations, manage subscriptions, and monitor your network with ease.
 
@@ -29,7 +36,7 @@ Designed for maximum stability and advanced network routing on rooted devices (M
 - **Dynamic Reconnects:** Listens directly to kernel network events (`ip monitor`) for instant Wi-Fi ↔ Cellular handovers.
 
 ### 2. Non-Root Mode (VpnService)
-Starting with **v2.0**, devices without root access can run Magic V2Ray seamlessly using Android's native `VpnService` engine:
+Starting with **v2.0**, devices without root access can run GC V2Ray seamlessly using Android's native `VpnService` engine:
 - Safe, standard user-space proxy routing.
 - No root or custom kernel modules required.
 
@@ -50,7 +57,7 @@ Starting with **v2.0**, devices without root access can run Magic V2Ray seamless
 
 ## Installation & Usage
 
-Magic V2Ray is distributed as a standalone Android application (`.apk`), which also doubles as a flashable root module zip.
+GC V2Ray is distributed as a standalone Android application (`.apk`), which also doubles as a flashable root module zip.
 
 > [!IMPORTANT]
 > The `.zip` downloaded from [modules.kernelsu.org](https://modules.kernelsu.org) is **only an installer**, not the APK. To get the APK, download it from the [repo's Releases page](https://github.com/vincentng295/Magic_V2Ray/releases).
@@ -75,7 +82,7 @@ Magic V2Ray is distributed as a standalone Android application (`.apk`), which a
 
 ## API & Integration
 
-Everything for websites, VPN sellers and other apps that integrate with Magic V2Ray (deep links, connect / disconnect, node access, temporary settings) is documented in [API.md](API.md):
+Everything for websites, VPN sellers and other apps that integrate with GC V2Ray (deep links, connect / disconnect, node access, temporary settings) is documented in [API.md](API.md):
 
 - [Deep Links for Providers](API.md#deep-links-for-providers)
 - [Connect from other apps and websites](API.md#connect-from-other-apps-and-websites)

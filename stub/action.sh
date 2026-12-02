@@ -1,9 +1,9 @@
 #!/system/bin/sh
 #
-# Magic V2Ray — installer stub, manager "Action" button.
+# GC V2Ray — installer stub, manager "Action" button.
 #
 # This zip is only a catalog entry: it carries module.prop and this script.
-# Tapping Action downloads the Magic V2Ray APK of the same version from the
+# Tapping Action downloads the GC V2Ray APK of the same version from the
 # GitHub release, checks its SHA-256 (pinned when the stub was built), installs
 # it and opens it. On first launch the app installs the real module
 # (service.sh, xray, ...) over this stub in /data/adb/modules/magic_v2ray.
@@ -11,7 +11,7 @@
 # The @...@ placeholders are filled in by stub/build-stub.sh.
 # Output goes straight to the manager's action dialog, so keep it short.
 
-PKG="com.huskydg.magicv2ray"
+PKG="com.gacon.gcv2ray"
 VERSION="@VERSION@"
 VERSION_CODE="@VERSION_CODE@"
 BASE_URL="@BASE_URL@"
@@ -33,7 +33,7 @@ installed_code() {
 }
 
 launch() {
-    echo "Starting Magic V2Ray..."
+    echo "Starting GC V2Ray..."
     if ! am start --user 0 -n "$PKG/.MainActivity" >/dev/null 2>&1; then
         # Fallback: let the package manager resolve the launcher activity.
         monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 \
@@ -117,7 +117,7 @@ if [ "$(sha256_of "$TMPAPK")" != "$SHA" ]; then
 fi
 
 chmod 644 "$TMPAPK"
-echo "Installing Magic V2Ray app..."
+echo "Installing GC V2Ray app..."
 PMOUT="$(pm install -r "$TMPAPK" 2>&1)"
 case "$PMOUT" in
     *Success*) echo "App installed." ;;

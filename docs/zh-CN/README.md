@@ -1,4 +1,4 @@
-# Magic V2Ray
+# GC V2Ray
 
 [English](../README.md) | [Tiếng Việt](../vi/README.md) | [Русский](../ru/README.md) | [简体中文](./README.md) | [繁體中文（台灣）](../zh-TW/README.md) | [繁體中文（香港）](../zh-HK/README.md)
 
@@ -8,11 +8,11 @@
 
 ---
 
-## 什么是 Magic V2Ray？
+## 什么是 GC V2Ray？
 
-**Magic V2Ray** 是一款面向 Android 的高级网络客户端。它以独立 Android 应用的形式发布，内置管理工具和代理内核，为整台设备提供流畅的网络连接体验。
+**GC V2Ray** 是一款面向 Android 的高级网络客户端。它以独立 Android 应用的形式发布，内置管理工具和代理内核，为整台设备提供流畅的网络连接体验。
 
-从 **v2.0** 开始，Magic V2Ray 新增了基于 Android `VpnService` 的**非 Root 模式**，让未 Root 的用户也能顺畅运行代理引擎。已 Root 的用户则继续享有内核级守护进程路由、持久后台运行以及底层数据包标记。
+从 **v2.0** 开始，GC V2Ray 新增了基于 Android `VpnService` 的**非 Root 模式**，让未 Root 的用户也能顺畅运行代理引擎。已 Root 的用户则继续享有内核级守护进程路由、持久后台运行以及底层数据包标记。
 
 应用附带简洁的 Web UI，可以轻松整理代理配置、管理订阅并监控网络。
 
@@ -29,7 +29,7 @@
 - **动态重连：** 直接监听内核网络事件（`ip monitor`），Wi-Fi ↔ 移动网络切换时即时响应。
 
 ### 2. 非 Root 模式（VpnService）
-从 **v2.0** 开始，没有 Root 权限的设备也可以通过 Android 原生 `VpnService` 引擎顺畅运行 Magic V2Ray：
+从 **v2.0** 开始，没有 Root 权限的设备也可以通过 Android 原生 `VpnService` 引擎顺畅运行 GC V2Ray：
 - 安全、标准的用户空间代理路由。
 - 无需 Root，也无需自定义内核模块。
 
@@ -50,7 +50,7 @@
 
 ## 安装与使用
 
-Magic V2Ray 以独立的 Android 应用（`.apk`）形式发布，同时也可作为可刷入的 Root 模块 zip 使用。
+GC V2Ray 以独立的 Android 应用（`.apk`）形式发布，同时也可作为可刷入的 Root 模块 zip 使用。
 
 > [!IMPORTANT]
 > 从 [modules.kernelsu.org](https://modules.kernelsu.org) 下载的 `.zip` 文件**仅是安装器**，并不是 APK。请前往[仓库的 Releases 页面](https://github.com/vincentng295/Magic_V2Ray/releases)下载 APK。
@@ -75,7 +75,7 @@ Magic V2Ray 以独立的 Android 应用（`.apk`）形式发布，同时也可�
 
 ## API 与集成
 
-面向网站、VPN 服务商和其他需要集成 Magic V2Ray 的应用（深度链接、连接 / 断开、节点访问、临时设置）的全部内容见 [API.md](API.md)：
+面向网站、VPN 服务商和其他需要集成 GC V2Ray 的应用（深度链接、连接 / 断开、节点访问、临时设置）的全部内容见 [API.md](API.md)：
 
 - [服务商深度链接](API.md#服务商深度链接)
 - [从其他应用和网站连接](API.md#从其他应用和网站连接)
@@ -116,4 +116,4 @@ Web UI 资源位于 `app/src/main/assets/webroot`。应用提供了兼容 `windo
 
 本项目采用 **GNU General Public License v3.0（GPL-3.0）** 发布。使用本项目即表示你同意许可证中规定的条款和条件。更多详情请参阅本仓库中的 [LICENSE](../../LICENSE) 文件。
 
-简而言之，你可以自由使用、修改和分发本软件，前提是在你自己的项目中保留相同的许可证并公开源代码。此外，在闭源软件中使用其源代码或复刻 Magic V2Ray 的功能，可能违反许可证条款。
+简而言之，你可以自由使用、修改和分发本软件，前提是在你自己的项目中保留相同的许可证并公开源代码。此外，在闭源软件中使用其源代码或复刻 GC V2Ray 的功能，可能违反许可证条款。

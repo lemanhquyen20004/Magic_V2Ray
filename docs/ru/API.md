@@ -1,4 +1,4 @@
-# Magic V2Ray API
+# GC V2Ray API
 
 [English](../API.md) | [Tiếng Việt](../vi/API.md) | [Русский](./API.md) | [简体中文](../zh-CN/API.md) | [繁體中文（台灣）](../zh-TW/API.md) | [繁體中文（香港）](../zh-HK/API.md)
 
@@ -8,7 +8,7 @@
 
 ## Deep Link для провайдеров
 
-Magic V2Ray регистрирует схемы `magicv2ray://` и `v2rayng://`. Продавцы VPN могут размещать такие ссылки на своём сайте или в сообщениях бота, чтобы клиенты могли настроить всё одним нажатием. Ссылки, открытые за пределами приложения, перед добавлением чего-либо запрашивают подтверждение пользователя; напрямую импортирует только ссылка «Синхронизация» внутри собственного мини-браузера провайдера.
+GC V2Ray регистрирует схемы `magicv2ray://` и `v2rayng://`. Продавцы VPN могут размещать такие ссылки на своём сайте или в сообщениях бота, чтобы клиенты могли настроить всё одним нажатием. Ссылки, открытые за пределами приложения, перед добавлением чего-либо запрашивают подтверждение пользователя; напрямую импортирует только ссылка «Синхронизация» внутри собственного мини-браузера провайдера.
 
 ### Добавление самого провайдера: `magicv2ray://add-provider`
 
@@ -55,7 +55,7 @@ magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 ### Пример кода для сайта провайдера
 
 ```html
-<a href="magicv2ray://add-provider?url=example.com&remark=My%20VPN">Добавить в Magic V2Ray</a>
+<a href="magicv2ray://add-provider?url=example.com&remark=My%20VPN">Добавить в GC V2Ray</a>
 
 <script>
   const sub = 'https://example.com/sub/USER_TOKEN';
@@ -69,13 +69,13 @@ magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 
 ## Подключение из других приложений и сайтов
 
-Любое приложение или сайт может попросить Magic V2Ray на время направить трафик через указанный сервер. Этот сервер **временный**: ваши собственные узлы не затрагиваются, а после завершения соединения возвращается ранее выбранный вами узел (и запускается снова, если до этого работал).
+Любое приложение или сайт может попросить GC V2Ray на время направить трафик через указанный сервер. Этот сервер **временный**: ваши собственные узлы не затрагиваются, а после завершения соединения возвращается ранее выбранный вами узел (и запускается снова, если до этого работал).
 
 | Способ | Формат |
 |---|---|
 | Ссылка | `magicv2ray://connect?uri=<urlencoded uri>&name=<имя>&exclude=<package,package>` |
 | Ссылка | `magicv2ray://disconnect` |
-| Нативное приложение | `startActivity` с action `com.huskydg.magicv2ray.action.CONNECT` / `.DISCONNECT` и extras `uri`, `name`, `exclude` |
+| Нативное приложение | `startActivity` с action `com.gacon.gcv2ray.action.CONNECT` / `.DISCONNECT` и extras `uri`, `name`, `exclude` |
 | Нативное приложение | `sendBroadcast` с тем же action и extras (при connect показывается уведомление «нажмите для проверки», так как Android 10+ запрещает открывать окно подтверждения из фона) |
 
 - **Локальный SOCKS5**: отправьте `uri=socks://127.0.0.1:4311`. Новый механизм не нужен — узлы SOCKS уже поддерживаются.
@@ -92,29 +92,29 @@ magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 
 ```java
 // A) ContentProvider: синхронно, без UI, можно вызывать из любого потока
-Bundle b = getContentResolver().call(Uri.parse("content://com.huskydg.magicv2ray.api"), "getInfo", null, null);
+Bundle b = getContentResolver().call(Uri.parse("content://com.gacon.gcv2ray.api"), "getInfo", null, null);
 String json = b.getString("json");        // полный JSON, см. ниже
 int apiLevel = b.getInt("apiLevel");      // также: versionName, versionCode, mode, connected, known
-// "getState" возвращает только состояние. query(content://com.huskydg.magicv2ray.api/info | /state) возвращает одну строку.
+// "getState" возвращает только состояние. query(content://com.gacon.gcv2ray.api/info | /state) возвращает одну строку.
 
 // B) Ordered broadcast: ответ — JSON (result data) + extras json / versionName / apiLevel
-Intent i = new Intent("com.huskydg.magicv2ray.action.GET_INFO").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("com.gacon.gcv2ray.action.GET_INFO").setPackage("com.gacon.gcv2ray");
 sendOrderedBroadcast(i, null, new BroadcastReceiver() {
     @Override public void onReceive(Context c, Intent r) { String json = getResultData(); }   // null = не установлено
 }, null, Activity.RESULT_CANCELED, null, null);
 ```
 
-Android 11+: добавьте `<queries><package android:name="com.huskydg.magicv2ray"/></queries>` в манифест вызывающего приложения.
+Android 11+: добавьте `<queries><package android:name="com.gacon.gcv2ray"/></queries>` в манифест вызывающего приложения.
 
 ```json
-{ "app": "Magic V2Ray", "package": "com.huskydg.magicv2ray", "versionName": "v2.5-alpha", "versionCode": 192, "mode": "root",
+{ "app": "GC V2Ray", "package": "com.gacon.gcv2ray", "versionName": "v2.5-alpha", "versionCode": 192, "mode": "root",
   "api": { "level": 3,
-           "actions": ["com.huskydg.magicv2ray.action.CONNECT", "...DISCONNECT", "...GET_INFO"],
+           "actions": ["com.gacon.gcv2ray.action.CONNECT", "...DISCONNECT", "...GET_INFO"],
            "schemes": ["magicv2ray://connect", "magicv2ray://disconnect"],
-           "events": ["com.huskydg.magicv2ray.event.STATE_CHANGED"],
+           "events": ["com.gacon.gcv2ray.event.STATE_CHANGED"],
            "extras": ["uri", "name", "exclude", "overrides", "overridesUri", "assets"],
            "overrides": ["traffic", "network", "exclude", "routing", "hosts", "assets"],
-           "provider": { "authority": "com.huskydg.magicv2ray.api", "methods": ["getInfo", "getState", "getNodes", "getActiveNode", "getNodeAccess"], "uris": ["..."] },
+           "provider": { "authority": "com.gacon.gcv2ray.api", "methods": ["getInfo", "getState", "getNodes", "getActiveNode", "getNodeAccess"], "uris": ["..."] },
            "features": ["connect", "disconnect", "overrides", "exclude", "info", "state_events", "state_provider", "nodes", "node_access_request", "connect_freedom", "connect_chain", "connect_nodeid", "overrides_unlimited", "overrides_uri", "custom_assets", "connect_policygroup"] },
   "state": { "connected": true, "known": true, "mode": "root",
              "session": { "active": true, "name": "My server", "caller": "com.example.app", "startedAt": 1731670000000 } } }
@@ -122,7 +122,7 @@ Android 11+: добавьте `<queries><package android:name="com.huskydg.magic
 
 | Поле | Значение |
 |---|---|
-| `versionName`, `versionCode` | Установленная версия Magic V2Ray |
+| `versionName`, `versionCode` | Установленная версия GC V2Ray |
 | `mode` | `root` или `nonroot` |
 | `api.level` | Увеличивается, когда в API появляется что-то, что вызывающим приложениям нужно проверять |
 | `api.actions`, `schemes`, `extras`, `overrides` | Поддерживаемые actions, deep link, extras и группы `overrides` |
@@ -134,7 +134,7 @@ Android 11+: добавьте `<queries><package android:name="com.huskydg.magic
 
 Проверяйте `api.level` или имя в `features`, а не версию приложения. В возвращаемых данных никогда нет адреса сервера и настроек.
 
-**2. События состояния**: broadcast `com.huskydg.magicv2ray.event.STATE_CHANGED`
+**2. События состояния**: broadcast `com.gacon.gcv2ray.event.STATE_CHANGED`
 
 | Extra | Значение |
 |---|---|
@@ -142,7 +142,7 @@ Android 11+: добавьте `<queries><package android:name="com.huskydg.magic
 | `reason` | `started`, `session_started`, `session_ended` (внешняя сессия завершена), `stopped` (обычная остановка), `error` (ошибка движка, потеря разрешения VPN), `crashed` |
 | `session`, `sessionName`, `caller` | Связана ли внешняя сессия / её имя / пакет приложения, начавшего её |
 | `mode` | `root` или `nonroot` |
-| `time`, `seq` | Время (epoch ms) и порядковый номер, растёт для каждого процесса Magic V2Ray |
+| `time`, `seq` | Время (epoch ms) и порядковый номер, растёт для каждого процесса GC V2Ray |
 
 ```java
 registerReceiver(new BroadcastReceiver() {
@@ -151,14 +151,14 @@ registerReceiver(new BroadcastReceiver() {
             onMagicV2RayDisconnected(i.getStringExtra("reason"));
         }
     }
-}, new IntentFilter("com.huskydg.magicv2ray.event.STATE_CHANGED"), Context.RECEIVER_EXPORTED);
+}, new IntentFilter("com.gacon.gcv2ray.event.STATE_CHANGED"), Context.RECEIVER_EXPORTED);
 ```
 
-- **Кто получает**: receiver, зарегистрированные во время работы (`registerReceiver`), в любом приложении получают это как обычный broadcast; приложение — владелец сессии может получить одно и то же событие дважды, поэтому отсеивайте дубликаты по `seq` + `time`. Приложению, начавшему внешнюю сессию, событие также отправляется **напрямую**, поэтому receiver, объявленный в манифесте, тоже сработает. Для сессий, начатых через `sendBroadcast` на Android ниже 14, Magic V2Ray не знает, какое приложение вызвало, — используйте receiver, зарегистрированный во время работы, или observer ниже.
-- **Observer вместо receiver**: `registerContentObserver(Uri.parse("content://com.huskydg.magicv2ray.api/state"), false, observer)`, а при срабатывании прочитайте `getState`.
+- **Кто получает**: receiver, зарегистрированные во время работы (`registerReceiver`), в любом приложении получают это как обычный broadcast; приложение — владелец сессии может получить одно и то же событие дважды, поэтому отсеивайте дубликаты по `seq` + `time`. Приложению, начавшему внешнюю сессию, событие также отправляется **напрямую**, поэтому receiver, объявленный в манифесте, тоже сработает. Для сессий, начатых через `sendBroadcast` на Android ниже 14, GC V2Ray не знает, какое приложение вызвало, — используйте receiver, зарегистрированный во время работы, или observer ниже.
+- **Observer вместо receiver**: `registerContentObserver(Uri.parse("content://com.gacon.gcv2ray.api/state"), false, observer)`, а при срабатывании прочитайте `getState`.
 - **Момент уведомления**: отключение сообщается, только если через 2 секунды движок всё ещё остановлен, поэтому перезапуск или перезагрузка конфигурации (смена узла, смена настроек) не считаются отключением. Завершение внешней сессии (`session_ended`) сообщается сразу. Неудачный запуск, когда прокси до этого не работал, события не создаёт.
 - **Режим root**: root-служба вызывает `am broadcast ... ENGINE_CHANGED` для приложения, приложение перечитывает реальное состояние и только потом рассылает событие. Содержимому этого broadcast не доверяют, поэтому поддельное сообщение от другого приложения лишь заставит повторно проверить состояние. Так же ловятся сбои и команды остановки из shell.
-- **Ограничение**: в режиме non-root, если процесс Magic V2Ray убит системой, VPN умирает вместе с ним и ни одно событие отправить нельзя. Если это важно, периодически вызывайте `getState`.
+- **Ограничение**: в режиме non-root, если процесс GC V2Ray убит системой, VPN умирает вместе с ним и ни одно событие отправить нельзя. Если это важно, периодически вызывайте `getState`.
 - **Приватность**: события и info содержат только состояние — без адреса сервера, uri узла и настроек.
 
 ### Узлы и специальные connect-uri (API level 2, только для приложений)
@@ -177,11 +177,11 @@ registerReceiver(new BroadcastReceiver() {
 
 ```java
 // 1) ask. status: ok | permission_required | unknown_caller | unavailable
-Uri api = Uri.parse("content://com.huskydg.magicv2ray.api");
+Uri api = Uri.parse("content://com.gacon.gcv2ray.api");
 Bundle b = getContentResolver().call(api, "getNodes", null, null);
 if ("permission_required".equals(b.getString("status"))) {
     // 2) the permission dialog: MUST be startActivityForResult (that is how the caller is verified)
-    Intent i = new Intent("com.huskydg.magicv2ray.action.REQUEST_NODE_ACCESS").setPackage("com.huskydg.magicv2ray");
+    Intent i = new Intent("com.gacon.gcv2ray.action.REQUEST_NODE_ACCESS").setPackage("com.gacon.gcv2ray");
     i.putExtra("level", "full");          // optional: what the app would like; the dialog still starts on "anonymous"
     startActivityForResult(i, 42);        // result: granted, level ("anonymous" | "full"), persistent
 }
@@ -213,35 +213,35 @@ Shell не может зарегистрировать receiver и без root �
 
 ```sh
 # Info: `am broadcast` — это ordered broadcast, ответ выводится в виде data="<json>"
-am broadcast -a com.huskydg.magicv2ray.action.GET_INFO -p com.huskydg.magicv2ray
+am broadcast -a com.gacon.gcv2ray.action.GET_INFO -p com.gacon.gcv2ray
 # С root можно обратиться к provider напрямую:
-su -c 'content call --uri content://com.huskydg.magicv2ray.api --method getInfo'
+su -c 'content call --uri content://com.gacon.gcv2ray.api --method getInfo'
 
 # Connect / disconnect (connect по-прежнему подтверждается пользователем)
-am start -a com.huskydg.magicv2ray.action.CONNECT -p com.huskydg.magicv2ray \
+am start -a com.gacon.gcv2ray.action.CONNECT -p com.gacon.gcv2ray \
   --es uri 'socks://127.0.0.1:5353' --es name 'Termux' --es exclude com.termux
-am start -a com.huskydg.magicv2ray.action.DISCONNECT -p com.huskydg.magicv2ray
+am start -a com.gacon.gcv2ray.action.DISCONNECT -p com.gacon.gcv2ray
 ```
 
-Shell не получает `STATE_CHANGED`, поэтому опрашивайте info. Этот скрипт проверяет API level, а затем сообщает о каждом изменении, пока Magic V2Ray не отключится:
+Shell не получает `STATE_CHANGED`, поэтому опрашивайте info. Этот скрипт проверяет API level, а затем сообщает о каждом изменении, пока GC V2Ray не отключится:
 
 ```sh
 #!/data/data/com.termux/files/usr/bin/sh
-info() { am broadcast -a com.huskydg.magicv2ray.action.GET_INFO -p com.huskydg.magicv2ray 2>/dev/null \
+info() { am broadcast -a com.gacon.gcv2ray.action.GET_INFO -p com.gacon.gcv2ray 2>/dev/null \
          | sed -n 's/.*data="\(.*\)".*/\1/p'; }
 J=$(info)
-[ -n "$J" ] || { echo "Magic V2Ray не установлен или слишком старый (нет API level 1)"; exit 1; }
-echo "$J" | jq -r '"Magic V2Ray \(.versionName), API \(.api.level), \(.mode)"'
+[ -n "$J" ] || { echo "GC V2Ray не установлен или слишком старый (нет API level 1)"; exit 1; }
+echo "$J" | jq -r '"GC V2Ray \(.versionName), API \(.api.level), \(.mode)"'
 last=
 while sleep 2; do
   c=$(info | jq -r '.state.connected')
   [ "$c" = "$last" ] || { echo "connected=$c"; last=$c; }
   [ "$c" = "false" ] && break
 done
-echo "Magic V2Ray отключён"
+echo "GC V2Ray отключён"
 ```
 
-Примечания: начиная с Android 10, для запуска `am start` из фона Termux нужно разрешение «Поверх других приложений». Сможет ли Magic V2Ray определить Termux как вызывающего (и предложить «Всегда доверять»), зависит от того, что Android сообщает для `am`; неизвестный вызывающий всегда подтверждается. Установите `jq` командой `pkg install jq`.
+Примечания: начиная с Android 10, для запуска `am start` из фона Termux нужно разрешение «Поверх других приложений». Сможет ли GC V2Ray определить Termux как вызывающего (и предложить «Всегда доверять»), зависит от того, что Android сообщает для `am`; неизвестный вызывающий всегда подтверждается. Установите `jq` командой `pkg install jq`.
 
 ### Временные настройки (`overrides`)
 
@@ -314,7 +314,7 @@ JSONArray assets = new JSONArray()
     .put(new JSONObject().put("name", "geoip.dat").put("uri", geoip.toString()))
     .put(new JSONObject().put("name", "geosite.dat").put("uri", site.toString()));
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("com.gacon.gcv2ray.action.CONNECT").setPackage("com.gacon.gcv2ray");
 i.putExtra("uri", "freedom://localhost");                 // optional, as before
 i.putExtra("overridesUri", ov.toString());                // the same JSON as `overrides`, from a file
 i.putExtra("assets", assets.toString());
@@ -363,7 +363,7 @@ JSONArray members = new JSONArray()
 
 String uri = "policygroup://localhost/?type=leastPing&members=" + Uri.encode(members.toString());
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("com.gacon.gcv2ray.action.CONNECT").setPackage("com.gacon.gcv2ray");
 i.putExtra("uri", uri);
 startActivity(i);
 ```

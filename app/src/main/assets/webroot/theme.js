@@ -7,8 +7,8 @@
 (function (global) {
     'use strict';
 
-    var DEFAULT_SEED = '#006E1C';                 // Material baseline green
-    var DEFAULTS = { theme: 'system', color: 'default', seed: DEFAULT_SEED, bg: false, bgTheme: false, bgSeed: '', bgDim: 35, dpi: 100 };
+    var DEFAULT_SEED = '#C9FA48';                 // Material baseline green
+    var DEFAULTS = { theme: 'dark', color: 'default', seed: DEFAULT_SEED, bg: false, bgTheme: false, bgSeed: '', bgDim: 35, dpi: 100 };
     var BG_KEY = 'mv_bg_image';                   // wallpaper data URL (downscaled JPEG), per-device
     var MIN_SDK_SYSTEM_COLOR = 33;                // only "Follow system" (dynamic colour) needs Android 13+; Default and a custom colour work everywhere
 
@@ -197,7 +197,11 @@
         var bgOn = p.bg && !!img;
         if (bgOn && p.bgTheme && p.bgSeed) pal = paletteFromSeed(p.bgSeed);       // theme colour from wallpaper
         else if (!pal) pal = paletteFromSeed(mode === 'custom' ? p.seed : DEFAULT_SEED);
-        return { dark: dark, scheme: buildScheme(pal, dark) };
+        var scheme = buildScheme(pal, dark);
+        if (dark && mode === 'default' && !(bgOn && p.bgTheme && p.bgSeed)) {
+            Object.assign(scheme, {"--md-primary": "#c9fa48", "--md-on-primary": "#141b05", "--md-primary-container": "#283512", "--md-on-primary-container": "#d7ff7c", "--md-secondary": "#a7aa9f", "--md-secondary-container": "#2a2d24", "--md-on-secondary-container": "#e6e9dc", "--md-surface": "#101010", "--md-surface-1": "#171717", "--md-surface-2": "#1b1b1b", "--md-surface-3": "#222222", "--md-surface-4": "#282828", "--md-surface-5": "#303030", "--md-on-surface": "#f3f3f1", "--md-on-surface-variant": "#a3a39f", "--md-outline": "#777a72", "--md-outline-variant": "#30332a", "--md-success": "#c9fa48", "--md-success-container": "#293513", "--md-on-success-container": "#d8ff86", "--md-error": "#ffaaa9", "--md-error-container": "#302222", "--md-on-error-container": "#ffb9b5", "--md-primary-rgb": "201,250,72", "--md-on-surface-rgb": "243,243,241", "--md-success-rgb": "201,250,72", "--md-error-rgb": "255,170,169"});
+        }
+        return { dark: dark, scheme: scheme };
     }
     function apply() {
         var r = resolve(prefs), root = document.documentElement;

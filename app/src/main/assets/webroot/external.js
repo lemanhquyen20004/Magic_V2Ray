@@ -1,11 +1,11 @@
 // ===== External control: magicv2ray://connect, intents, trusted apps ("Access permissions" tab) =====
 //
-// Another app or a web page asks Magic V2Ray to use a node, and/or other settings, for a while:
+// Another app or a web page asks GC V2Ray to use a node, and/or other settings, for a while:
 //
 //   magicv2ray://connect?uri=<urlencoded node uri>&name=<display name>&exclude=<package,package>
 //                       &overrides=<base64url JSON>
 //   magicv2ray://disconnect
-//   startActivity / sendBroadcast with the action com.huskydg.magicv2ray.action.CONNECT | DISCONNECT
+//   startActivity / sendBroadcast with the action com.gacon.gcv2ray.action.CONNECT | DISCONNECT
 //     and the extras uri, name, exclude, overrides              (see ExternalSession.java)
 //
 // `uri` is optional when `overrides` is given: the node the user selected keeps being used. Besides a normal node uri it
@@ -40,7 +40,7 @@
 // is not the caller itself, is confirmed. A request with setting overrides is confirmed too, unless the app is trusted and sends the same overrides as when it was allowed;
 // new or changed overrides are confirmed again ("Always allow" remembers them).
 
-const EXT_SELF_PKG = 'com.huskydg.magicv2ray';
+const EXT_SELF_PKG = 'com.gacon.gcv2ray';
 const EXT_SESSION_EXCLUDE_NAME = 'excludelist.session.txt';
 const EXT_NAME_MAX = 60;
 const EXT_GENERIC_REMARKS = ['SOCKS', 'HTTP Proxy', 'Unnamed Node', 'Hysteria2', 'MASQUE'];
@@ -306,7 +306,7 @@ function _extConfirm(info) {
         const set = (id, text) => { $(id).textContent = text; };
         const native = !!(req.caller && !req.browser);
 
-        // the question, with the app name in bold: "Allow <b>app</b> to connect through Magic V2Ray?"
+        // the question, with the app name in bold: "Allow <b>app</b> to connect through GC V2Ray?"
         const who = native ? (req.callerLabel || req.caller)
             : req.caller ? t('ext_who_web') : t('ext_who_unknown');
         const q = $('ext-question');
@@ -542,7 +542,7 @@ async function _extHandleConnectInner(req) {
     _markStatusPending();
     renderExtBanner();
     _extMsg(req, t('ext_connected', { name }), 'success');
-    // The user stays where they are: a silent request never brings Magic V2Ray forward. Only when the app had to be
+    // The user stays where they are: a silent request never brings GC V2Ray forward. Only when the app had to be
     // started for it (cold start) does it step back again, to the app that asked.
     if (silent ? req.cold === true : (req.caller && !req.browser)) {
         if (typeof window.ksu.moveToBack === 'function') window.ksu.moveToBack();

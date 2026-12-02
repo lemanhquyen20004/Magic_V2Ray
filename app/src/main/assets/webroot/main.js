@@ -1044,6 +1044,7 @@ function updateStatusDisplay() {
         renderExtBanner();
         if (errno !== 0) extReconcile();       // a session whose engine is gone is dropped
         badge.className = `status-badge ${errno === 0 ? 'active' : 'inactive'}`;
+        if (typeof window.gcEngineStatus === 'function') window.gcEngineStatus(errno === 0);
         // Tell the APK host, which shows the "proxy active" notification with the node name.
         try {
             if (window.ksu && typeof window.ksu.syncStatus === 'function') {

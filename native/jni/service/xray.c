@@ -34,8 +34,8 @@ static void *notify_thread(void *arg)
     for (;;) {
         g_notify_again = 0;
         char *argv[] = { "/system/bin/am", "broadcast", "--user", "0",
-                         "-a", "com.huskydg.magicv2ray.action.ENGINE_CHANGED",
-                         "-p", "com.huskydg.magicv2ray", NULL };
+                         "-a", "com.gacon.gcv2ray.action.ENGINE_CHANGED",
+                         "-p", "com.gacon.gcv2ray", NULL };
         u_run(argv);
         if (!g_notify_again) {
             g_notify_busy = 0;

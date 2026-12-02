@@ -1,4 +1,4 @@
-# Magic V2Ray API
+# GC V2Ray API
 
 [English](../API.md) | [Tiếng Việt](../vi/API.md) | [Русский](../ru/API.md) | [简体中文](./API.md) | [繁體中文（台灣）](../zh-TW/API.md) | [繁體中文（香港）](../zh-HK/API.md)
 
@@ -8,7 +8,7 @@
 
 ## 服务商深度链接
 
-Magic V2Ray 注册了 `magicv2ray://` 和 `v2rayng://` 两种 scheme。VPN 商家可以把这些链接放在网站或机器人消息中，让客户一键完成设置。从应用外部打开的链接在添加任何内容之前都会请用户确认；只有服务商自己的迷你浏览器内的“同步”链接才会直接导入。
+GC V2Ray 注册了 `magicv2ray://` 和 `v2rayng://` 两种 scheme。VPN 商家可以把这些链接放在网站或机器人消息中，让客户一键完成设置。从应用外部打开的链接在添加任何内容之前都会请用户确认；只有服务商自己的迷你浏览器内的“同步”链接才会直接导入。
 
 ### 添加服务商本身：`magicv2ray://add-provider`
 
@@ -55,7 +55,7 @@ magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 ### 服务商网站示例代码
 
 ```html
-<a href="magicv2ray://add-provider?url=example.com&remark=My%20VPN">添加到 Magic V2Ray</a>
+<a href="magicv2ray://add-provider?url=example.com&remark=My%20VPN">添加到 GC V2Ray</a>
 
 <script>
   const sub = 'https://example.com/sub/USER_TOKEN';
@@ -69,13 +69,13 @@ magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 
 ## 从其他应用和网站连接
 
-任何应用或网站都可以请求 Magic V2Ray 在一段时间内让流量通过某个服务器。该服务器是**临时**的：你自己的节点不会被改动，结束连接后会恢复你之前选择的节点（如果之前在运行，则会重新运行）。
+任何应用或网站都可以请求 GC V2Ray 在一段时间内让流量通过某个服务器。该服务器是**临时**的：你自己的节点不会被改动，结束连接后会恢复你之前选择的节点（如果之前在运行，则会重新运行）。
 
 | 方式 | 格式 |
 |---|---|
 | 链接 | `magicv2ray://connect?uri=<urlencoded uri>&name=<名称>&exclude=<package,package>` |
 | 链接 | `magicv2ray://disconnect` |
-| 原生应用 | 使用 `startActivity`，action 为 `com.huskydg.magicv2ray.action.CONNECT` / `.DISCONNECT`，extras 为 `uri`、`name`、`exclude` |
+| 原生应用 | 使用 `startActivity`，action 为 `com.gacon.gcv2ray.action.CONNECT` / `.DISCONNECT`，extras 为 `uri`、`name`、`exclude` |
 | 原生应用 | 使用 `sendBroadcast`，action 和 extras 相同（connect 会显示一条“点按以查看”的通知，因为 Android 10+ 禁止从后台打开确认窗口） |
 
 - **本地 SOCKS5**：发送 `uri=socks://127.0.0.1:4311`。无需任何新机制，SOCKS 节点本来就受支持。
@@ -92,29 +92,29 @@ magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 
 ```java
 // A) ContentProvider：同步，无界面，可在任意线程调用
-Bundle b = getContentResolver().call(Uri.parse("content://com.huskydg.magicv2ray.api"), "getInfo", null, null);
+Bundle b = getContentResolver().call(Uri.parse("content://com.gacon.gcv2ray.api"), "getInfo", null, null);
 String json = b.getString("json");        // 完整 JSON，见下文
 int apiLevel = b.getInt("apiLevel");      // 另有：versionName、versionCode、mode、connected、known
-// "getState" 仅返回状态。query(content://com.huskydg.magicv2ray.api/info | /state) 返回一行数据。
+// "getState" 仅返回状态。query(content://com.gacon.gcv2ray.api/info | /state) 返回一行数据。
 
 // B) Ordered broadcast：回复为 JSON（result data）+ extras json / versionName / apiLevel
-Intent i = new Intent("com.huskydg.magicv2ray.action.GET_INFO").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("com.gacon.gcv2ray.action.GET_INFO").setPackage("com.gacon.gcv2ray");
 sendOrderedBroadcast(i, null, new BroadcastReceiver() {
     @Override public void onReceive(Context c, Intent r) { String json = getResultData(); }   // null = 未安装
 }, null, Activity.RESULT_CANCELED, null, null);
 ```
 
-Android 11+：请在调用方应用的 manifest 中添加 `<queries><package android:name="com.huskydg.magicv2ray"/></queries>`。
+Android 11+：请在调用方应用的 manifest 中添加 `<queries><package android:name="com.gacon.gcv2ray"/></queries>`。
 
 ```json
-{ "app": "Magic V2Ray", "package": "com.huskydg.magicv2ray", "versionName": "v2.5-alpha", "versionCode": 192, "mode": "root",
+{ "app": "GC V2Ray", "package": "com.gacon.gcv2ray", "versionName": "v2.5-alpha", "versionCode": 192, "mode": "root",
   "api": { "level": 3,
-           "actions": ["com.huskydg.magicv2ray.action.CONNECT", "...DISCONNECT", "...GET_INFO"],
+           "actions": ["com.gacon.gcv2ray.action.CONNECT", "...DISCONNECT", "...GET_INFO"],
            "schemes": ["magicv2ray://connect", "magicv2ray://disconnect"],
-           "events": ["com.huskydg.magicv2ray.event.STATE_CHANGED"],
+           "events": ["com.gacon.gcv2ray.event.STATE_CHANGED"],
            "extras": ["uri", "name", "exclude", "overrides", "overridesUri", "assets"],
            "overrides": ["traffic", "network", "exclude", "routing", "hosts", "assets"],
-           "provider": { "authority": "com.huskydg.magicv2ray.api", "methods": ["getInfo", "getState", "getNodes", "getActiveNode", "getNodeAccess"], "uris": ["..."] },
+           "provider": { "authority": "com.gacon.gcv2ray.api", "methods": ["getInfo", "getState", "getNodes", "getActiveNode", "getNodeAccess"], "uris": ["..."] },
            "features": ["connect", "disconnect", "overrides", "exclude", "info", "state_events", "state_provider", "nodes", "node_access_request", "connect_freedom", "connect_chain", "connect_nodeid", "overrides_unlimited", "overrides_uri", "custom_assets", "connect_policygroup"] },
   "state": { "connected": true, "known": true, "mode": "root",
              "session": { "active": true, "name": "My server", "caller": "com.example.app", "startedAt": 1731670000000 } } }
@@ -122,7 +122,7 @@ Android 11+：请在调用方应用的 manifest 中添加 `<queries><package and
 
 | 字段 | 含义 |
 |---|---|
-| `versionName`、`versionCode` | 当前安装的 Magic V2Ray 版本 |
+| `versionName`、`versionCode` | 当前安装的 GC V2Ray 版本 |
 | `mode` | `root` 或 `nonroot` |
 | `api.level` | 每当 API 新增了其他应用需要检测的内容时递增 |
 | `api.actions`、`schemes`、`extras`、`overrides` | 支持的 action、深度链接、extras 以及 `overrides` 分组 |
@@ -134,7 +134,7 @@ Android 11+：请在调用方应用的 manifest 中添加 `<queries><package and
 
 请检测 `api.level` 或 `features` 中的名称，而不是比较应用版本号。返回的数据绝不包含服务器地址或设置。
 
-**2. 状态事件**：广播 `com.huskydg.magicv2ray.event.STATE_CHANGED`
+**2. 状态事件**：广播 `com.gacon.gcv2ray.event.STATE_CHANGED`
 
 | Extra | 值 |
 |---|---|
@@ -142,7 +142,7 @@ Android 11+：请在调用方应用的 manifest 中添加 `<queries><package and
 | `reason` | `started`、`session_started`、`session_ended`（外部会话已结束）、`stopped`（正常停止）、`error`（引擎出错、VPN 权限丢失）、`crashed` |
 | `session`、`sessionName`、`caller` | 是否涉及外部会话 / 会话名称 / 发起会话的应用包名 |
 | `mode` | `root` 或 `nonroot` |
-| `time`、`seq` | 时间（epoch ms）和序号，在每个 Magic V2Ray 进程内递增 |
+| `time`、`seq` | 时间（epoch ms）和序号，在每个 GC V2Ray 进程内递增 |
 
 ```java
 registerReceiver(new BroadcastReceiver() {
@@ -151,14 +151,14 @@ registerReceiver(new BroadcastReceiver() {
             onMagicV2RayDisconnected(i.getStringExtra("reason"));
         }
     }
-}, new IntentFilter("com.huskydg.magicv2ray.event.STATE_CHANGED"), Context.RECEIVER_EXPORTED);
+}, new IntentFilter("com.gacon.gcv2ray.event.STATE_CHANGED"), Context.RECEIVER_EXPORTED);
 ```
 
-- **谁能收到**：任何应用在运行时注册的 receiver（`registerReceiver`）都会将其作为普通广播收到；拥有该会话的应用可能会收到同一事件两次，请按 `seq` + `time` 去重。发起外部会话的应用还会被**显式**投递，因此在 manifest 中声明的 receiver 也能收到。对于在 Android 14 以下通过 `sendBroadcast` 发起的会话，Magic V2Ray 无法得知调用方是哪个应用，请使用运行时注册的 receiver 或下面的 observer。
-- **用 observer 代替 receiver**：`registerContentObserver(Uri.parse("content://com.huskydg.magicv2ray.api/state"), false, observer)`，被回调时再读取 `getState`。
+- **谁能收到**：任何应用在运行时注册的 receiver（`registerReceiver`）都会将其作为普通广播收到；拥有该会话的应用可能会收到同一事件两次，请按 `seq` + `time` 去重。发起外部会话的应用还会被**显式**投递，因此在 manifest 中声明的 receiver 也能收到。对于在 Android 14 以下通过 `sendBroadcast` 发起的会话，GC V2Ray 无法得知调用方是哪个应用，请使用运行时注册的 receiver 或下面的 observer。
+- **用 observer 代替 receiver**：`registerContentObserver(Uri.parse("content://com.gacon.gcv2ray.api/state"), false, observer)`，被回调时再读取 `getState`。
 - **通知时机**：只有在 2 秒后引擎仍处于关闭状态时才会通知断开，因此重启或重新加载（切换节点、更改设置）不会被视为断开。外部会话结束（`session_ended`）会立即通知。如果启动失败且此前并未在运行，则不产生事件。
 - **Root 模式**：Root 服务通过 `am broadcast ... ENGINE_CHANGED` 通知应用，应用重新读取真实状态后再发出事件。该广播的内容不被信任，因此其他应用伪造发送也只会让应用重新检查状态。这样同样能捕获崩溃以及来自 shell 的停止命令。
-- **限制**：在非 Root 模式下，如果 Magic V2Ray 进程被系统杀掉，VPN 也会随之终止，无法发送任何事件。若此事很重要，请定期调用 `getState`。
+- **限制**：在非 Root 模式下，如果 GC V2Ray 进程被系统杀掉，VPN 也会随之终止，无法发送任何事件。若此事很重要，请定期调用 `getState`。
 - **隐私**：事件和 info 只包含状态，不含服务器地址、节点 uri 或设置。
 
 ### 节点与特殊 connect uri（API level 2，仅限应用）
@@ -177,11 +177,11 @@ registerReceiver(new BroadcastReceiver() {
 
 ```java
 // 1) ask. status: ok | permission_required | unknown_caller | unavailable
-Uri api = Uri.parse("content://com.huskydg.magicv2ray.api");
+Uri api = Uri.parse("content://com.gacon.gcv2ray.api");
 Bundle b = getContentResolver().call(api, "getNodes", null, null);
 if ("permission_required".equals(b.getString("status"))) {
     // 2) the permission dialog: MUST be startActivityForResult (that is how the caller is verified)
-    Intent i = new Intent("com.huskydg.magicv2ray.action.REQUEST_NODE_ACCESS").setPackage("com.huskydg.magicv2ray");
+    Intent i = new Intent("com.gacon.gcv2ray.action.REQUEST_NODE_ACCESS").setPackage("com.gacon.gcv2ray");
     i.putExtra("level", "full");          // optional: what the app would like; the dialog still starts on "anonymous"
     startActivityForResult(i, 42);        // result: granted, level ("anonymous" | "full"), persistent
 }
@@ -213,35 +213,35 @@ shell 无法注册 receiver，在没有 Root 时也无法使用 provider，因�
 
 ```sh
 # Info：`am broadcast` 是 ordered broadcast，会以 data="<json>" 的形式输出回复
-am broadcast -a com.huskydg.magicv2ray.action.GET_INFO -p com.huskydg.magicv2ray
+am broadcast -a com.gacon.gcv2ray.action.GET_INFO -p com.gacon.gcv2ray
 # 有 Root 时，可以直接调用 provider：
-su -c 'content call --uri content://com.huskydg.magicv2ray.api --method getInfo'
+su -c 'content call --uri content://com.gacon.gcv2ray.api --method getInfo'
 
 # Connect / disconnect（connect 仍需用户确认）
-am start -a com.huskydg.magicv2ray.action.CONNECT -p com.huskydg.magicv2ray \
+am start -a com.gacon.gcv2ray.action.CONNECT -p com.gacon.gcv2ray \
   --es uri 'socks://127.0.0.1:5353' --es name 'Termux' --es exclude com.termux
-am start -a com.huskydg.magicv2ray.action.DISCONNECT -p com.huskydg.magicv2ray
+am start -a com.gacon.gcv2ray.action.DISCONNECT -p com.gacon.gcv2ray
 ```
 
-shell 收不到 `STATE_CHANGED`，所以请轮询 info。下面的脚本会检查 API level，然后在每次状态变化时报告，直到 Magic V2Ray 断开：
+shell 收不到 `STATE_CHANGED`，所以请轮询 info。下面的脚本会检查 API level，然后在每次状态变化时报告，直到 GC V2Ray 断开：
 
 ```sh
 #!/data/data/com.termux/files/usr/bin/sh
-info() { am broadcast -a com.huskydg.magicv2ray.action.GET_INFO -p com.huskydg.magicv2ray 2>/dev/null \
+info() { am broadcast -a com.gacon.gcv2ray.action.GET_INFO -p com.gacon.gcv2ray 2>/dev/null \
          | sed -n 's/.*data="\(.*\)".*/\1/p'; }
 J=$(info)
-[ -n "$J" ] || { echo "Magic V2Ray 未安装或版本过旧（没有 API level 1）"; exit 1; }
-echo "$J" | jq -r '"Magic V2Ray \(.versionName), API \(.api.level), \(.mode)"'
+[ -n "$J" ] || { echo "GC V2Ray 未安装或版本过旧（没有 API level 1）"; exit 1; }
+echo "$J" | jq -r '"GC V2Ray \(.versionName), API \(.api.level), \(.mode)"'
 last=
 while sleep 2; do
   c=$(info | jq -r '.state.connected')
   [ "$c" = "$last" ] || { echo "connected=$c"; last=$c; }
   [ "$c" = "false" ] && break
 done
-echo "Magic V2Ray 已断开"
+echo "GC V2Ray 已断开"
 ```
 
-注意：从 Android 10 起，后台执行 `am start` 需要为 Termux 授予“显示在其他应用上层”权限。Magic V2Ray 能否将 Termux 识别为调用方（从而提供“始终信任”），取决于 Android 为 `am` 报告的信息；未知调用方始终需要确认。请使用 `pkg install jq` 安装 `jq`。
+注意：从 Android 10 起，后台执行 `am start` 需要为 Termux 授予“显示在其他应用上层”权限。GC V2Ray 能否将 Termux 识别为调用方（从而提供“始终信任”），取决于 Android 为 `am` 报告的信息；未知调用方始终需要确认。请使用 `pkg install jq` 安装 `jq`。
 
 ### 临时设置（`overrides`）
 
@@ -314,7 +314,7 @@ JSONArray assets = new JSONArray()
     .put(new JSONObject().put("name", "geoip.dat").put("uri", geoip.toString()))
     .put(new JSONObject().put("name", "geosite.dat").put("uri", site.toString()));
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("com.gacon.gcv2ray.action.CONNECT").setPackage("com.gacon.gcv2ray");
 i.putExtra("uri", "freedom://localhost");                 // optional, as before
 i.putExtra("overridesUri", ov.toString());                // the same JSON as `overrides`, from a file
 i.putExtra("assets", assets.toString());
@@ -363,7 +363,7 @@ JSONArray members = new JSONArray()
 
 String uri = "policygroup://localhost/?type=leastPing&members=" + Uri.encode(members.toString());
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("com.gacon.gcv2ray.action.CONNECT").setPackage("com.gacon.gcv2ray");
 i.putExtra("uri", uri);
 startActivity(i);
 ```

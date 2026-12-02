@@ -12,11 +12,11 @@ def modProp = { String key ->
 def genRes = layout.buildDirectory.dir("generated/module-res").get().asFile
 
 android {
-    namespace 'com.huskydg.magicv2ray'
+    namespace 'com.gacon.gcv2ray'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.huskydg.magicv2ray'
+        applicationId 'com.gacon.gcv2ray'
         minSdk 26
         targetSdk 34
         versionCode modProp('versionCode').toInteger()

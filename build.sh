@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Magic V2Ray — release builder.
+# GC V2Ray — release builder.
 #
 # Builds the APKs only. There is no separate zip packaging step any more: each
 # APK is also a flashable module zip (rename .apk -> .zip), because it carries

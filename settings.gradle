@@ -13,5 +13,5 @@ dependencyResolutionManagement {
         maven { url 'https://jitpack.io' }   // topjohnwu/libsu
     }
 }
-rootProject.name = "MagicV2Ray"
+rootProject.name = "GCV2Ray"
 include ':app'

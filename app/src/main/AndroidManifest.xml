@@ -61,7 +61,7 @@
         </activity>
 
         <!-- External control (connect / disconnect). A translucent dialog that appears right over the app that asked,
-             like Shizuku's permission prompt, instead of pulling Magic V2Ray to the front. -->
+             like Shizuku's permission prompt, instead of pulling GC V2Ray to the front. -->
         <activity
             android:name=".ExternalPromptActivity"
             android:exported="true"
@@ -80,8 +80,8 @@
             </intent-filter>
             <!-- Native apps: startActivity with this action and the extras uri / name / exclude. -->
             <intent-filter>
-                <action android:name="com.huskydg.magicv2ray.action.CONNECT" />
-                <action android:name="com.huskydg.magicv2ray.action.DISCONNECT" />
+                <action android:name="com.gacon.gcv2ray.action.CONNECT" />
+                <action android:name="com.gacon.gcv2ray.action.DISCONNECT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -96,7 +96,7 @@
             android:launchMode="standard"
             android:theme="@style/Theme.MV.Prompt">
             <intent-filter>
-                <action android:name="com.huskydg.magicv2ray.action.REQUEST_NODE_ACCESS" />
+                <action android:name="com.gacon.gcv2ray.action.REQUEST_NODE_ACCESS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -127,7 +127,7 @@
         </service>
 
         <!-- Runs an approved external request (magicv2ray://connect ...) in a hidden WebUI when the app has no
-             screen, so Magic V2Ray is not brought up and closed again. See ExternalHeadless. -->
+             screen, so GC V2Ray is not brought up and closed again. See ExternalHeadless. -->
         <service
             android:name=".ExternalHeadlessService"
             android:exported="false"
@@ -167,11 +167,11 @@
             android:name=".ExternalControlReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.huskydg.magicv2ray.action.CONNECT" />
-                <action android:name="com.huskydg.magicv2ray.action.DISCONNECT" />
-                <action android:name="com.huskydg.magicv2ray.action.GET_INFO" />
+                <action android:name="com.gacon.gcv2ray.action.CONNECT" />
+                <action android:name="com.gacon.gcv2ray.action.DISCONNECT" />
+                <action android:name="com.gacon.gcv2ray.action.GET_INFO" />
                 <!-- from the root service (am broadcast): only makes the app re-read the engine status -->
-                <action android:name="com.huskydg.magicv2ray.action.ENGINE_CHANGED" />
+                <action android:name="com.gacon.gcv2ray.action.ENGINE_CHANGED" />
             </intent-filter>
         </receiver>
 
@@ -179,7 +179,7 @@
              methods (level 2) need the user's consent, asked through ExternalNodeAccessActivity. -->
         <provider
             android:name=".ExternalApiProvider"
-            android:authorities="com.huskydg.magicv2ray.api"
+            android:authorities="com.gacon.gcv2ray.api"
             android:exported="true" />
 
         <!-- Share proxy without Shizuku: the app_process helper (HotspotMain) delivers its Binder here.

@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Magic V2Ray Control Board</title>
+    <title>GC V2Ray Control Board</title>
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
+    <link rel="stylesheet" href="gc-neon.css">
 </head>
 <body>
     <div class="container">
         <header>
             <div class="header-top-row">
                 <div style="min-width: 0; flex: 1;">
-                    <h1>Magic V2Ray</h1>
+                    <h1>GC V2Ray <span class="gc-version">v1</span></h1>
                 </div>
                 <div class="header-actions">
                 <div class="lang-switcher">
@@ -50,6 +51,9 @@
             </div>
             <div class="header-top-row">
               <div style="flex: 1; min-width: 0;">
+                <div class="gc-mode-label" id="gc-mode"></div>
+                <button type="button" class="gc-emblem" id="gc-power" aria-label="Start Engine" aria-pressed="false" disabled><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 7v17M13 13a16 16 0 1 0 22 0" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></button>
+                <div class="gc-session"><div id="gc-elapsed" role="timer" aria-live="off">00:00:00</div><div id="gc-timer-label">Connection time</div></div>
                 <div class="status-badge" id="service-status" role="button" tabindex="0"
                         onclick="openProxyInfo()"
                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProxyInfo();}">Status: Checking...</div>
@@ -528,7 +532,7 @@
                     <h3 data-i18n="access_title">Access permissions</h3>
                     <button type="button" class="access-help-btn" onclick="openAccessHelp()" data-i18n-aria="access_howto_title" aria-label="How apps connect">?</button>
                 </div>
-                <p class="restart-notice" data-i18n="access_notice">Other apps and websites can ask Magic V2Ray to route your traffic through a server of theirs. You are always asked first, and the connection only lasts until you disconnect: your own nodes are never changed.</p>
+                <p class="restart-notice" data-i18n="access_notice">Other apps and websites can ask GC V2Ray to route your traffic through a server of theirs. You are always asked first, and the connection only lasts until you disconnect: your own nodes are never changed.</p>
 
                 <div id="access-session-box" class="settings-group-box ext-session-box" style="display:none;">
                     <div class="ext-banner-text">
@@ -751,7 +755,7 @@
                 <div class="settings-group-box" id="vpn-always-box" style="display:none;">
                     <h4 data-i18n="grp_always_on">Always-on VPN</h4>
                     <div class="setting-item-row">
-                        <label for="btn-vpn-always"><span data-i18n="lbl_always_on">Always-on VPN</span><small data-i18n="desc_always_on">Let Android start Magic V2Ray by itself after a reboot or when the VPN drops. Switch it on in the system VPN settings, where &ldquo;Block connections without VPN&rdquo; is also found. VpnService mode only.</small><small id="app-always-on-status"></small></label>
+                        <label for="btn-vpn-always"><span data-i18n="lbl_always_on">Always-on VPN</span><small data-i18n="desc_always_on">Let Android start GC V2Ray by itself after a reboot or when the VPN drops. Switch it on in the system VPN settings, where &ldquo;Block connections without VPN&rdquo; is also found. VpnService mode only.</small><small id="app-always-on-status"></small></label>
                         <button type="button" class="btn btn-secondary" id="btn-vpn-always" data-i18n="btn_open_vpn_settings">Open VPN settings</button>
                     </div>
                 </div>
@@ -821,7 +825,7 @@
                 <div class="settings-group-box">
                     <h4 data-i18n="grp_logs">Logs &amp; diagnostics</h4>
                     <div class="setting-item-row">
-                        <label for="btn-export-logs"><span data-i18n="lbl_export_logs">Export app logs</span><small data-i18n="desc_export_logs">Saves a zip with app and Xray logs, settings, config (UUIDs hidden) and device info to Download/MagicV2Ray. Attach it when reporting a bug.</small></label>
+                        <label for="btn-export-logs"><span data-i18n="lbl_export_logs">Export app logs</span><small data-i18n="desc_export_logs">Saves a zip with app and Xray logs, settings, config (UUIDs hidden) and device info to Download/GCV2Ray. Attach it when reporting a bug.</small></label>
                         <button type="button" class="btn btn-secondary" id="btn-export-logs" data-i18n="btn_export_logs">Export</button>
                     </div>
                 </div>
@@ -834,10 +838,10 @@
         <div id="tab-about" class="tab-content">
             <section class="settings-form-panel about-panel">
                 <div class="settings-group-box about-hero">
-                    <h3>Magic V2Ray</h3>
+                    <h3>GC V2Ray</h3>
                     <p class="about-tagline" data-i18n="about_tagline">System-wide proxy for rooted Android, powered by Xray-core.</p>
                     <p class="about-version" id="about-version-row" hidden><span data-i18n="about_version">Module version</span>: <b id="about-version"></b></p>
-                    <p class="about-intro" data-i18n="about_intro">Magic V2Ray runs as a root daemon and marks traffic at the Netfilter layer, so every app — system UIDs and hotspot clients included — goes through your proxy without taking Android's single VPN slot.</p>
+                    <p class="about-intro" data-i18n="about_intro">GC V2Ray runs as a root daemon and marks traffic at the Netfilter layer, so every app — system UIDs and hotspot clients included — goes through your proxy without taking Android's single VPN slot.</p>
                 </div>
 
                 <div class="settings-group-box">
@@ -1171,7 +1175,7 @@
             <pre class="ext-uri ext-code">magicv2ray://connect?uri=socks%3A%2F%2F127.0.0.1%3A4311&amp;name=My%20app&amp;exclude=com.example.app
 magicv2ray://disconnect
 
-action  com.huskydg.magicv2ray.action.CONNECT
+action  com.gacon.gcv2ray.action.CONNECT
 extras  uri, name, exclude</pre>
             <div class="ext-actions">
                 <button id="access-help-close" class="ext-act" data-i18n="access_help_close">Close</button>
@@ -2134,5 +2138,7 @@ extras  uri, name, exclude</pre>
             <div id="loading-text" style="color: #fff; font-size: 15px; font-weight: 500;" data-i18n="loading_please_wait">Please wait...</div>
         </div>
     </div>
+<nav class="gc-nav" aria-label="Navigation"><button type="button" data-gc-tab="tab-dashboard" onclick="switchTab('tab-dashboard',event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-i18n="tab_dashboard">Trang chủ</span></button><button type="button" data-gc-tab="tab-routing" onclick="switchTab('tab-routing',event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 18h16M9 3v6M15 15v6M4 12h16"/></svg><span data-i18n="tab_routing">Định tuyến</span></button><button type="button" data-gc-tab="tab-traffic" onclick="switchTab('tab-traffic',event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 20h18M6 16v-4M12 16V5M18 16V9"/></svg><span data-i18n="tab_traffic">Lưu lượng</span></button><button type="button" data-gc-tab="tab-appsettings" onclick="switchTab('tab-appsettings',event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6"/></svg><span data-i18n="tab_appsettings">Cài đặt</span></button></nav>
+<script src="gc-ui.js"></script>
 </body>
 </html>
